@@ -16,7 +16,65 @@ See [the documentation website](https://gekko.wizb.it/docs/introduction/about_ge
 
 ## Installation & Usage
 
-See [the installing Gekko doc](https://gekko.wizb.it/docs/installation/installing_gekko.html).
+See [the installing Gekko doc](https://gekko.wizb.it/docs/installation/installing_gekko.html) for detailed instructions including platform-specific guides.
+
+### Prerequisites
+
+- **Node.js** (version 8.11.2 or higher) - Download from [nodejs.org](https://nodejs.org/en/)
+- **Git** - See [installation guide](https://www.linode.com/docs/development/version-control/how-to-install-git-on-linux-mac-and-windows/)
+
+### Quick Installation
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone git://github.com/askmike/gekko.git -b stable
+   cd gekko
+   ```
+
+2. **Install Gekko dependencies:**
+
+   ```bash
+   npm install --only=production
+   ```
+
+   > **Note:** You may see vulnerability warnings from NPM. Do not run `npm audit --force` as it will break Gekko.
+
+3. **Install Gekko Broker dependencies:**
+
+   ```bash
+   cd exchange
+   npm install --only=production
+   cd ..
+   ```
+
+4. **Start Gekko:**
+
+   ```bash
+   node gekko --ui
+   ```
+
+   Or using npm:
+
+   ```bash
+   npm start
+   ```
+
+### Docker Installation
+
+You can also run Gekko using Docker:
+
+```bash
+docker build -t gekko .
+docker run -d --name gekko -p 3000:3000 gekko
+```
+
+See [installing Gekko using Docker](https://gekko.wizb.it/docs/installation/installing_gekko_using_docker.html) for more details.
+
+### Platform-Specific Guides
+
+- [Installing on Windows](https://gekko.wizb.it/docs/installation/installing_gekko_on_windows.html)
+- [Configuring on a Server](https://gekko.wizb.it/docs/installation/configuring_gekko_on_a_server.html)
 
 ## Community & Support
 
